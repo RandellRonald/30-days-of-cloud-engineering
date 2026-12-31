@@ -39,3 +39,7 @@ Use disposable directories for file changes, never operate on system files or re
 - [AWS documentation](https://docs.aws.amazon.com/)
 - [Terraform documentation](https://developer.hashicorp.com/terraform/docs)
 - [GitHub Actions documentation](https://docs.github.com/actions)
+
+## Preflight verification (2026-12-31)
+
+The reference development Linux sandbox was checked before the course: Bash 5.2.37, Git 2.56.1 and Python 3.12.16 were available, and an isolated create/read/remove file smoke test passed. Docker, Nginx, Terraform and AWS CLI were not installed in that sandbox at the time of this check; later modules will validate their own prerequisites. This is not verification of the learner's own computer.
