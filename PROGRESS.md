@@ -7,7 +7,7 @@ No practical work is marked complete in advance. Record a test command and resul
 | Day | Topic | Reference lab | Personal practice |
 | --- | --- | --- | --- |
 | 01 | Linux fundamentals and filesystem navigation | [Verified reference lab](labs/day-01-linux-filesystem/README.md) | Not yet evidenced |
-| 02 | File permissions, users, groups and ownership | Planned | Not yet evidenced |
+| 02 | File permissions, users, groups and ownership | [Verified reference lab](labs/day-02-linux-permissions/README.md) | Not yet evidenced |
 | 03 | Processes, services and system resource monitoring | Planned | Not yet evidenced |
 | 04 | Bash scripting and task automation | Planned | Not yet evidenced |
 | 05 | Package management and environment variables | Planned | Not yet evidenced |
@@ -48,3 +48,5 @@ No practical work is marked complete in advance. Record a test command and resul
 ## Evidence notes
 
 Day 01 reference lab: locally verified December 31, 2026 with Bash syntax check, smoke test, cleanup check, help and invalid-argument test. Personal practice remains unverified. No cloud deployments have been verified yet.
+
+Day 02 reference lab: locally verified January 1, 2027 as a non-root Linux user; both Bash syntax checks, six test groups, and Day 01 regression passed. Personal practice remains not yet evidenced.

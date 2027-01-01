@@ -20,7 +20,9 @@ A structured, practical learning portfolio covering Linux, networking, container
 
 - [Learning environment and lab standard](docs/lab-guide.md)
 - [Daily roadmap and evidence tracker](PROGRESS.md)
-- Labs will be organized under `labs/day-01-linux-filesystem/` through `labs/day-30-capstone-review/`. A link is added to the tracker once each lab exists.
+- [Day 01: Linux filesystem fundamentals](labs/day-01-linux-filesystem/README.md)
+- [Day 02: Linux file permissions and ownership](labs/day-02-linux-permissions/README.md)
+- More lab links are added to the tracker as reference labs are verified.
 
 ### How to study
 
