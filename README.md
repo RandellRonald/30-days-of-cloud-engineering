@@ -22,6 +22,7 @@ A structured, practical learning portfolio covering Linux, networking, container
 - [Daily roadmap and evidence tracker](PROGRESS.md)
 - [Day 01: Linux filesystem fundamentals](labs/day-01-linux-filesystem/README.md)
 - [Day 02: Linux file permissions and ownership](labs/day-02-linux-permissions/README.md)
+- [Day 03: Linux process and resource monitoring](labs/day-03-linux-process-monitor/README.md)
 - More lab links are added to the tracker as reference labs are verified.
 
 ### How to study
