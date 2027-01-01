@@ -72,6 +72,26 @@ The username and group in the examples are placeholders. A normal user cannot or
 
 Expected: `0077`.
 
+## Real-world server and EC2 examples
+
+| Situation | What to check | Why |
+| --- | --- | --- |
+| A deployment script says permission denied | `ls -l deploy.sh`; `stat -c '%a %A' deploy.sh` | Check whether the intended service user can execute it; never blindly use 777 |
+| A web app cannot read config | Inspect the config owner/group and parent directory permissions | The service identity needs reading and directory traversal, not public write access |
+| A container cannot write its data directory | Compare container UID/GID to the volume owner | Container users still have Linux permissions; use the intended non-root identity |
+| EC2 SSH rejects a private key | Inspect local key mode; AWS recommends owner read-only (400) | Do not expose a key to group or others; see [EC2 connection prerequisites](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connection-prereqs-general.html) |
+
+Practise the EC2 key permission concept using **synthetic data only**, not a real key:
+
+```bash
+demo="$(mktemp -d)" &&
+printf 'synthetic placeholder, NOT a key\n' > "$demo/key-example.txt" &&
+chmod 400 "$demo/key-example.txt" &&
+stat -c '%a %A' "$demo/key-example.txt"
+```
+
+Expected: `400 -r--------`. Remove the generated file and directory with `rm -i -- "$demo/key-example.txt"` then `rmdir -- "$demo"` only after checking the path. Do not initiate an AWS connection for this lab. SSH private key storage is distinct from AWS IAM and security groups.
+
 ## Mini project: Linux File Permission Manager
 
 ```text
@@ -154,7 +174,7 @@ Both syntax checks succeeded; all six Day 02 test groups passed:
 - Invalid arguments, help and no unwanted workspace.
 - External sentinel file contents and permissions unchanged.
 
-Day 01 regression test also passed. These tests validate the reference implementation, not your personal understanding or every possible Linux security configuration.
+The entire test harness also passed with a restrictive caller umask (0777) after setting its own private umask. All five exercise solutions were executed independently in a fresh synthetic workspace; the documented mode changes, direct-execution denial and unsafe-file search matched the results. Day 01 regression test also passed. These tests validate the reference implementation, not your personal understanding or every possible Linux security configuration.
 
 ## Security, cleanup and troubleshooting
 
@@ -163,6 +183,7 @@ Day 01 regression test also passed. These tests validate the reference implement
 - Do not use `chmod 777` to fix a permission error. Identify the required user/group/access first.
 - For an execution error on a correctly executable fixture, check that the temporary filesystem permits execution. Use an executable Linux filesystem under your own home if the default temporary filesystem is mounted with `noexec`; for example, choose a new private scratch directory and pass it as `TMPDIR`, then clean it up after the lab.
 - If WSL reports unexpected modes on a Windows-mounted drive, clone the repo into your Ubuntu home directory instead.
+- If `chown` reports “Operation not permitted”, confirm the owner and intended service identity rather than escalating; normal users cannot transfer ownership to another account. For a legitimate assigned group, inspect `id -Gn` first.
 - Default cleanup is automatic. If you used `--keep`, inspect the path and use the script's printed cleanup command.
 
 ## Learning resources

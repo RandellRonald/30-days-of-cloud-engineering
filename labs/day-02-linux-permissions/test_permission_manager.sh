@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Exercise the public command-line interface and inspect actual files.
 set -euo pipefail
+# The test harness must also start with a usable private workspace.
+umask 077
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 lab="$script_dir/permission_manager.sh"
 root="$(mktemp -d "${TMPDIR:-/tmp}/cloud-day02-test.XXXXXXXX")"

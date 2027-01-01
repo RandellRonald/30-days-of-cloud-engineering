@@ -3,13 +3,16 @@
 Use a normal user in Ubuntu/WSL. Do not use sudo or actual credentials. Start with a new practice directory:
 
 ```bash
-practice="$(mktemp -d "$HOME/cloud-day02-practice.XXXXXXXX")"
-cd "$practice"
-printf 'Hello Linux\n' > notes.txt
-printf 'MODE=practice\n' > private.conf
-printf 'Synthetic data\n' > shared.txt
-mkdir personal
+practice="$(umask 077; mktemp -d "$HOME/cloud-day02-practice.XXXXXXXX")" &&
+cd -- "$practice" &&
+( umask 077; printf 'Hello Linux\n' > notes.txt &&
+printf 'MODE=practice\n' > private.conf &&
+printf 'Synthetic data\n' > shared.txt &&
+mkdir personal ) &&
+printf 'Practice directory: %s\n' "$practice"
 ```
+
+Only continue once the setup printed a practice directory. All sample files begin with mode 600. Your user/group names will vary.
 
 ## Try first
 
@@ -34,6 +37,7 @@ Record the commands and sanitized output in private notes. Do not commit generat
    ls -l
    stat -c '%a %A %U %G' notes.txt
    ```
+   Example: `600 -rw------- learner learner`. Your actual username and group will differ. `id` displays numeric IDs; `ls -l` lists per-file details.
 2.
    ```bash
    chmod 644 notes.txt
@@ -41,7 +45,7 @@ Record the commands and sanitized output in private notes. Do not commit generat
    chmod u+x notes.txt
    stat -c '%a %A' notes.txt
    ```
-   Expected 644 then 744. Only the owner execute bit is added.
+   Expected `644 -rw-r--r--`, then `744 -rwxr--r--`. Only the owner execute bit is added. The execute bit is permission, not proof of a valid program.
 3.
    ```bash
    printf '#!/usr/bin/env bash\nprintf "hello\\n"\n' > hello.sh
@@ -59,7 +63,7 @@ Record the commands and sanitized output in private notes. Do not commit generat
    ( umask 077; touch private-new.txt )
    stat -c '%a %A' private-new.txt
    ```
-   Expected modes 600, 700, 600.
+   Expected `600 -rw------- private.conf`, `700 drwx------ personal`, and `600 -rw-------`.
 5.
    ```bash
    chmod 666 shared.txt
@@ -67,8 +71,17 @@ Record the commands and sanitized output in private notes. Do not commit generat
    chmod 644 shared.txt
    find . -type f -perm /022 -print
    ```
-   Expected `./shared.txt` initially (possibly other files you created with group/other write access); that file disappears from the results after chmod. This GNU find syntax matches either group or other write.
+   Expected `./shared.txt` initially and no output after the fix in a fresh practice directory. This GNU find syntax matches either group or other write.
 </details>
+
+## What the commands mean
+
+- `mktemp -d` creates a unique directory instead of reusing existing files. `&&` runs the next command only after success.
+- `printf` writes sample text with a newline; `>` writes it into the named file.
+- `chmod u+x` adds execute permission to the owner; numeric chmod replaces the ordinary permission bits.
+- `stat -c '...'` selects output fields; %a is numeric mode, %A symbolic mode, %U owner, %G group and %n filename.
+- `./hello.sh` directly runs the script in the current directory; `touch` creates a file if missing.
+- `find . -type f -perm /022 -print` prints regular files with either group-write or other-write bits.
 
 ## Independent challenge
 
@@ -81,5 +94,9 @@ After verifying that `practice` is the exact directory created above, leave the 
 ```bash
 cd "$HOME"
 printf '%s\n' "$practice"
-rm -ri -- "$practice"
+if [[ -n "${practice:-}" && "$practice" == "$HOME"/cloud-day02-practice.* && -d "$practice" ]]; then
+  rm -ri -- "$practice"
+else
+  printf 'Not a verified practice directory; stopping.\n'
+fi
 ```

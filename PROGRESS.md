@@ -50,3 +50,5 @@ No practical work is marked complete in advance. Record a test command and resul
 Day 01 reference lab: locally verified December 31, 2026 with Bash syntax check, smoke test, cleanup check, help and invalid-argument test. Personal practice remains unverified. No cloud deployments have been verified yet.
 
 Day 02 reference lab: locally verified January 1, 2027 as a non-root Linux user; both Bash syntax checks, six test groups, and Day 01 regression passed. Personal practice remains not yet evidenced.
+
+Day 02 follow-up review January 1, 2027: found and fixed a test-harness failure under caller umask 0777; all six test groups now pass with normal and restrictive caller masks. Independently executed all five documented exercise solutions, including real mode changes, direct execution denial and insecure-file detection; Day 01 regression passed. Added server/EC2 examples and safe exercise setup and cleanup. Reference complete; personal practice remains not yet evidenced.
