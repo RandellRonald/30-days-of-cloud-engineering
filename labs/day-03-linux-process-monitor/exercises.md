@@ -4,11 +4,11 @@ Run on your local Ubuntu/WSL in the repository root. Do not use sudo, change ser
 
 ## Try first
 
-1. Find the current shell PID and parent PID. Start a harmless background process, inspect it, and wait for it to end.
+1. Find the current shell PID and parent PID. Start a harmless background process, inspect it, and terminate only that disposable child and wait for it to end.
 2. Count logical processors and read 1-, 5- and 15-minute load averages. Explain why load is not CPU utilization.
 3. Inspect available RAM and disk usage. Identify which numbers you would investigate when the machine slows down.
 4. Identify PID 1. If it is systemd, inspect its overall state; otherwise explain why systemctl is not required.
-5. Run the resource monitor with default settings and then with thresholds of 0. Explain which output changes and why there is no real resource stress.
+5. Run the resource monitor with default settings, with thresholds of 0, and as JSON. Explain which output changes and why there is no real resource stress.
 
 ## Solutions (try before opening)
 
@@ -19,12 +19,13 @@ Run on your local Ubuntu/WSL in the repository root. Do not use sudo, change ser
    ```bash
    echo "$$"
    ps -p "$$" -o pid,ppid,stat,comm
-   sleep 5 &
+   sleep 30 &
    demo_pid=$!
    ps -p "$demo_pid" -o pid,ppid,stat,comm
-   wait "$demo_pid"
+   kill -TERM "$demo_pid"
+   wait "$demo_pid" || true
    ```
-   The shell prints its PID, ps lists its PID/parent/state/name, the child is named sleep (often state S), and wait returns after five seconds. Values vary. `$!` is the most recent background child PID.
+   The shell prints its PID, ps lists its PID/parent/state/name, the child is named sleep (often state S), and kill requests termination of this disposable child and wait reaps it. Values vary. `$!` is the most recent background child PID.
 2.
    ```bash
    getconf _NPROCESSORS_ONLN
@@ -51,9 +52,10 @@ Run on your local Ubuntu/WSL in the repository root. Do not use sudo, change ser
 5.
    ```bash
    bash labs/day-03-linux-process-monitor/resource_monitor.sh
-   bash labs/day-03-linux-process-monitor/resource_monitor.sh --memory-warning 0 --disk-warning 0
+   bash labs/day-03-linux-process-monitor/resource_monitor.sh --cpu-warning 0 --memory-warning 0 --disk-warning 0
+   bash labs/day-03-linux-process-monitor/resource_monitor.sh --json --top 2 | python3 -m json.tool
    ```
-   Both status lines in the second snapshot must say WARN (threshold=0%); the thresholds change the reporting classification, not the resource usage.
+   All three status lines in the second snapshot must say WARN (threshold=0%); the thresholds change the reporting classification, not the resource usage. The third command prints valid JSON with at most two rows for each top-process list.
 
 </details>
 
@@ -63,4 +65,4 @@ Run a monitor snapshot and write three sentences: Which filesystem does the disk
 
 ## Cleanup
 
-The monitor is read-only. The temporary sleep process finishes by itself; no cleanup or cloud action is necessary.
+The monitor is read-only. The temporary sleep process is terminated by its own parent or finishes after 30 seconds; no cleanup or cloud action is necessary.

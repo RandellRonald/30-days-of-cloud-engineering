@@ -13,15 +13,21 @@ cd 30-days-of-cloud-engineering
 
 ## Module layout
 
-Each module's `labs/day-NN-topic/README.md` describes:
+Each module uses the following progression: **Beginner** (what and why), **Practical** (run and understand a working project), **Engineering** (tradeoffs, reliability, security, troubleshooting). Each module's `labs/day-NN-topic/README.md` describes:
 - Objective and real-world cloud engineering use.
 - Prerequisites and commands with expected output.
 - Reference solution, optional source code and explanation.
 - Test commands, actual results and known limitations.
 - Least privilege/security, cost and cleanup.
-- Exercises, five interview questions and knowledge check.
+- Maintained Mermaid/SVG architecture or workflow diagrams when useful, annotated illustrative output clearly distinguished from actual test evidence.
+- Five progressively harder exercises with separate solutions, five interview questions with answers, and a knowledge check (prefer separate exercise and interview files).
+- Official documentation and real-world cloud examples.
 
 Keep scripts/configuration and tests beside the relevant lab. Use synthetic data and localhost for network tests. Use mock AWS responses and offline Terraform validation. Never set up unattended cloud deployments or real credentials in this repository.
+
+## Engineering verification checklist
+
+Before publishing a new lab, run the actual entry point, automated tests, syntax/lint checks and internal link validation. Fix failures, record the date, exact commands and verified results/limitations in the lab README and PROGRESS.md. Use focused Conventional Commits and confirm published files. Prefer free local or mocked resources, never fabricated screenshots or synthetic output labelled as evidence. Every seven days audit completed labs for broken links, correctness, coverage, documentation, safety and learning gaps. Build on prior concepts rather than duplicating labs.
 
 ## Verify your own practice
 
